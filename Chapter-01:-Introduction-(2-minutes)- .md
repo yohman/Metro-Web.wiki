@@ -5,3 +5,5 @@ The following "Metro Web" tutorials are all part of a two-course series on how t
 - Course 2: Using the Metro API to add bus stops and routes to the map
 
 Now, to get us started, let’s have a look at the finished product:
+
+http://yohman.com/web/metro1/
