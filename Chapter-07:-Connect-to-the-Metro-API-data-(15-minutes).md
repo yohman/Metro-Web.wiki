@@ -75,7 +75,7 @@ Now all we have to do is display the data in our sidebar instead of the console 
 
 	$(‘#stoplist’).{some jQuery function};
 
-The pound sign (#) in front of the word “stoplist” symbolizes that you are “calling” for an element’s ID value. Using this syntax, let’s append some text to the “stoplist” div. Notice that we are also tacking on a “<br>” (line break) at the end of each item.
+The pound sign (#) in front of the word “stoplist” symbolizes that you are “calling” for an element’s ID value. Using this syntax, let’s append some text to the “stoplist” div. Notice that we are also tacking on a “< br >” (line break) at the end of each item.
 
 	//get bus routes
 	metro.getBusRoutes = function()
