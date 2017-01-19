@@ -8,67 +8,71 @@ The key would then be to replace the number “20” with the appropriate route 
 
 Before we start though, let’s create another map marker for our “live bus”. Put the livebus.png file in your “images” folder, and create the global object for it:
 
-	metro.livebusicon = L.icon({
-		iconUrl: 'images/livebus.png',
-		iconSize: [32, 32], // size of the icon
-	});
+```javascript
+metro.livebusicon = L.icon({
+	iconUrl: 'images/livebus.png',
+	iconSize: [32, 32], // size of the icon
+});
+```
 
 Now create a new function that “gets” us a feed of real time buses and call it “metro.getLiveBus”. 
 
-	//get bus routes
-	metro.getLiveBus = function(busnum)
-	{
-		// get real time buses from metro API
-		$.getJSON('http://api.metro.net/agencies/lametro/routes/' + busnum + '/vehicles/',
-			function(data)
-			{
-				console.log(data)
-				//loop through each item
-				$.each(data.items, function(i,item){
+```javascript
+//get bus routes
+metro.getLiveBus = function(busnum)
+{
+	// get real time buses from metro API
+	$.getJSON('http://api.metro.net/agencies/lametro/routes/' + busnum + '/vehicles/',
+		function(data)
+		{
+			console.log(data)
+			//loop through each item
+			$.each(data.items, function(i,item){
+				//create the marker for this bus
+				var thisbusstop = L.marker([item.latitude, item.longitude],{icon:livebusicon}).addTo(metro.map)
+					.bindPopup(item.display_name);
 
-					//create the marker for this bus
-					var thisbusstop = L.marker([item.latitude, item.longitude],{icon:livebusicon}).addTo(metro.map)
-						.bindPopup(item.display_name);
-
-					//add this bus to the busstop array (so that we can delete it later)
-					metro.busstops.push(thisbusstop); 
-				});
-			}
-		);
-	}
+				//add this bus to the busstop array (so that we can delete it later)
+				metro.busstops.push(thisbusstop); 
+			});
+		}
+	);
+}
+```
 
 Finally, we need to “call” this function. Where do we call for the live bus function? One logical place for it would be at the very end of the metro.mapBusStops function, so that the live buses gets mapped along with the call to map each bus stop:
 
-	//map bus stops
-	metro.mapBusStops = function(busnum)
+```javascript
+//map bus stops
+metro.mapBusStops = function(busnum)
+{
+	//remove any existing bus stops
+	metro.removeLayer();
+
+	//get bus stops for busnum from metro API
+	$.getJSON('http://api.metro.net/agencies/lametro/routes/' + busnum + '/sequence/', function(data)
 	{
-		//remove any existing bus stops
-		metro.removeLayer();
+		// loop through each stop
+		$.each(data.items, function(i,item){
+			console.log(i + ': ' + item.display_name);
+			console.log(item.latitude);
+			console.log(item.longitude);
 
-		//get bus stops for busnum from metro API
-		$.getJSON('http://api.metro.net/agencies/lametro/routes/' + busnum + '/sequence/', function(data)
-		{
-			// loop through each stop
-			$.each(data.items, function(i,item){
-				console.log(i + ': ' + item.display_name);
-				console.log(item.latitude);
-				console.log(item.longitude);
+			//create the marker for this stop
+			var thisbusstop = L.marker([item.latitude, item.longitude],{icon:metro.busicon}).addTo(metro.map)
+				.bindPopup(item.display_name);
 
-				//create the marker for this stop
-				var thisbusstop = L.marker([item.latitude, item.longitude],{icon:metro.busicon}).addTo(metro.map)
-					.bindPopup(item.display_name);
-
-				//add this new stop to the busstop array
-				metro.busstops.push(thisbusstop); 
-			});
-
-			// zoom map to extent of all bus stops
-			var group = new L.featureGroup(metro.busstops);
-			metro.map.fitBounds(group.getBounds());
+			//add this new stop to the busstop array
+			metro.busstops.push(thisbusstop); 
 		});
 
-		// let's also get the location of live buses
-		metro.getLiveBus(busnum);
-	}
+		// zoom map to extent of all bus stops
+		var group = new L.featureGroup(metro.busstops);
+		metro.map.fitBounds(group.getBounds());
+	});
 
+	// let's also get the location of live buses
+	metro.getLiveBus(busnum);
+}
+```
 
