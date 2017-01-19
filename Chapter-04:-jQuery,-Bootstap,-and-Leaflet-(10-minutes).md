@@ -6,7 +6,7 @@ Now, we are going to bring jQuery into our project. jQuery is a javascript libra
 - jQuery Learning Center
 - A nice explanation about what jQuery is
 
-Let's add this useful library into our project. Believe it or not, this is accomplished by adding a single line of code to our project. Add the following reference to jQuery to your index.html  file, between the <body>  tags, above your javascript and css calls:
+Let's add this useful library into our project. Believe it or not, this is accomplished by adding a single line of code to our project. Add the following reference to jQuery to your index.html  file, between the < body >  tags, above your javascript and css calls:
 
 	<!-- Access jQuery Library -->
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
