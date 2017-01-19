@@ -8,6 +8,8 @@ The key would then be to replace the number “20” with the appropriate route 
 
 Before we start though, let’s create another map marker for our “live bus”. Put the livebus.png file in your “images” folder, and create the global object for it:
 
+![](https://github.com/yohman/Metro-Web/blob/master/images/livebus.png?raw=true)
+
 ```javascript
 metro.livebusicon = L.icon({
 	iconUrl: 'images/livebus.png',
