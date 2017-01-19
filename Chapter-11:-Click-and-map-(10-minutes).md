@@ -25,7 +25,7 @@ metro.getBusRoutes = function()
 			$.each(data.items, function(i,item){
 				console.log(item.display_name);
 				//add bus stops to the side panel
-				$('#stoplist').append(item.display_name + '<br>');
+				$('#stoplist').append('<div class="well well-sm">' + item.display_name + '</div>');
 			});
 		}
 	);
@@ -45,7 +45,7 @@ metro.getBusRoutes = function()
 			$.each(data.items, function(i,item){
 				console.log(item.display_name);
 				//add bus stops to the side panel
-				$('#stoplist').append('<div nclick="metro.mapBusStops('+item.id+')">'+item.display_name+'</div>');
+				$('#stoplist').append('<div class="well well-sm" onclick="metro.mapBusStops('+item.id+')">' + item.display_name + '</div>');
 			});
 		}
 	);
