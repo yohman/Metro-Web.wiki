@@ -12,14 +12,14 @@ First, let's head over to the leaflet website (http://leafletjs.com/) and find o
 
 Now open the metro.js javascript file in Sublime. Look for the function metro.init, and paste the code for a map in between the squiggly brackets { }. Make sure to change the latitude and longitude values to that of Los Angeles. You can do find out the exact coordinates by googling "Los Angeles latitude". Your final init function code should look like this:
 
-	metro.init = function()
-	{
-		console.log("hello world")
-		metro.map = L.map('map').setView([34.0522, -118.2437], 10);
-
+```javascript
+metro.init = function()
+{
+	console.log("hello world")
+	metro.map = L.map('map').setView([34.0522, -118.2437], 10);
 		L.tileLayer('http://{s}.tile.osm.org/{z}/{x}/{y}.png', {
-		    attribution: '&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors'
-		}).addTo(metro.map);
-	}
-
+		attribution: '&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors'
+	}).addTo(metro.map);
+}
+```
 
