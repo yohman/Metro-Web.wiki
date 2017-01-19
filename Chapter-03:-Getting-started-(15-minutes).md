@@ -2,8 +2,8 @@ Setting up your coding environment
 
 In order to create our web map, we need to make sure we have the right coding environment to work with. While there are many different ways to do so, this course will use the following applications:
 
-- Text editor: Sublime Text 3
-- Web browser: Google Chrome
+- Text editor: [Sublime Text 3](https://www.sublimetext.com/3)
+- Web browser: [Google Chrome](https://www.google.com/chrome/browser/desktop/)
 
 Now let’s create the folder structure for your site. Decide on a location on your hard drive to store your project files. Create the "parent" or "root" folder for the project and name it metro . Inside the metro folder, create two more folders and name them “js” and “css”.
 
