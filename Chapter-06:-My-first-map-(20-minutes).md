@@ -8,7 +8,7 @@ Our HTML code reveals it calls yet another javascript library: Leaflet.  Leaflet
  
 However, no map shows up, in fact, the entire content in the left panel is empty. The map will be created and added to this div using javascript. 
 
-First, let's head over to the leaflet website (http://leaflet.com) and find out how to generate a map.
+First, let's head over to the leaflet website (http://leafletjs.com/) and find out how to generate a map.
 
 Now open the metro.js javascript file in Sublime. Look for the function metro.init, and paste the code for a map in between the squiggly brackets { }. Make sure to change the latitude and longitude values to that of Los Angeles. You can do find out the exact coordinates by googling "Los Angeles latitude". Your final init function code should look like this:
 
