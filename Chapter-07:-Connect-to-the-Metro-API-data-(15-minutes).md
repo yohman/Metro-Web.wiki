@@ -4,26 +4,30 @@ http://api.metro.net/agencies/lametro/routes/
 
 jQuery has a function called [.getJSON](http://api.jquery.com/jquery.getjson/) that lets us grab external data from an API feed that allows for JSON and JSONP requests. Let’s create a function that gets the bus routes.  Add the following function to your code, below the initialize function.
 ```javascript
-	//get bus routes
-	metro.getBusRoutes = function()
-	{
-		$.getJSON('http://api.metro.net/agencies/lametro/routes/',
-			function(data)
-			{
-				console.log(data);
-			}
-		);
-	}
+//get bus routes
+metro.getBusRoutes = function()
+{
+	$.getJSON('http://api.metro.net/agencies/lametro/routes/',
+		function(data)
+		{
+			console.log(data);
+		}
+	);
+}
 ```
 All jQuery functions begin with the dollar ($) sign. In this case,
 
-	$.getJSON(url, callback function);
+```javascript
+$.getJSON(url, callback function);
+```
 
 We have populated the url parameter with the call to the Metro API. Notice also that the url has been appended with “callback=?“. This is necessary because this is what makes jQuery recognize the request as a JSONP request (read more details here).
 
 The second part of .getJSON is the callback function. This is done by creating a function call like this:
 
-	function(data) { do something }
+```javascript
+function(data) { do something }
+```
 
 “data” is a variable that “holds” the results that came from the URL provided, so in this case, it holds the data that was retrieved from Metro, in JSON format.
 
@@ -33,8 +37,10 @@ Copy and paste the code above to your maproom (again, making sure to modify the 
 
 Then, inside the “initialize” function, add a call to the getBusRoutes function.
 
-	//get bus routes from Metro
-	metro.getBusRoutes();
+```javascript
+//get bus routes from Metro
+metro.getBusRoutes();
+```
 
 ### Tracing the data
 
@@ -49,18 +55,20 @@ In this example, you will notice that there are 164 “items” (it was 176 in A
 
 Now that we have successfully “traced” the data, let’s display it in our side panel. jQuery has another useful function called [.each](https://api.jquery.com/each/) that lets you loop through an array and perform an action on individual items.
 
-	metro.getBusRoutes = function()
-	{
-		$.getJSON('http://api.metro.net/agencies/lametro/routes/',
-			function(data)
-			{
-				//loop through each item
-				$.each(data.items, function(i,item){
-					console.log(item.display_name);
-				});
-			}
-		);
-	}
+```javascript
+metro.getBusRoutes = function()
+{
+	$.getJSON('http://api.metro.net/agencies/lametro/routes/',
+		function(data)
+		{
+			//loop through each item
+			$.each(data.items, function(i,item){
+				console.log(item.display_name);
+			});
+		}
+	);
+}
+```
 
 The jQuery call for .each says to loop through every “data.items” object (which we know there are 176 of), and then perform a function on each object. The function call “function(i,item)” has two parameters:
 
@@ -77,21 +85,22 @@ Now all we have to do is display the data in our sidebar instead of the console 
 
 The pound sign (#) in front of the word “stoplist” symbolizes that you are “calling” for an element’s ID value. Using this syntax, let’s append some text to the “stoplist” div. Notice that we are also tacking on a “< br >” (line break) at the end of each item.
 
-	//get bus routes
-	metro.getBusRoutes = function()
-	{
-		$.getJSON('http://api.metro.net/agencies/lametro/routes/',
-			function(data)
-			{
-				console.log(data)
-				//loop through each item
-				$.each(data.items, function(i,item){
-					//add bus stops to the side panel
-					$('#stoplist').append(item.display_name + '<br>');
-				});
-
-			}
-		);
-	}
+```javascript
+//get bus routes
+metro.getBusRoutes = function()
+{
+	$.getJSON('http://api.metro.net/agencies/lametro/routes/',
+		function(data)
+		{
+			console.log(data)
+			//loop through each item
+			$.each(data.items, function(i,item){
+				//add bus stops to the side panel
+				$('#stoplist').append(item.display_name + '<br>');
+			});
+		}
+	);
+}
+```
 
 Hurray! You should now see an (endless) list of all the bus routes Metro offers in your side panel.
