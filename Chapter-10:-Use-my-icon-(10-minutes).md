@@ -1,6 +1,6 @@
 While the nifty little blue leaflet icon may serve its purpose well, many times we want to use a different graphic/icon to represent what we are displaying on our map. Since we are mapping bus stops, let’s replace the leaflet marker with an icon with a bus.  In the course resources section, you will find an image “bus.png”. In your root folder, create a new folder and title it “images”. Put the bus.png file inside the images folder.
 
-![](Metro-Web/images/bus.png)
+![](https://github.com/yohman/Metro-Web/blob/master/images/bus.png?raw=true)
 
 In the global section of your javascript code, add the following code to create an object that references your bus icon:
 
