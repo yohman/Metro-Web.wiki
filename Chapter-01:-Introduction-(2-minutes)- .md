@@ -6,4 +6,6 @@ The following "Metro Web" tutorials are all part of a two-course series on how t
 
 Now, to get us started, let’s have a look at the finished product:
 
+![](https://lh6.googleusercontent.com/V5mEOnNM-3DCWZEI26tfYRbG46vyWSooCfv7UV3di3yuT8mHgtNSfrAowGQu_XepoXzbJVE33bscAeM=w2896-h1592)
 http://yohman.com/web/metro1/
+
