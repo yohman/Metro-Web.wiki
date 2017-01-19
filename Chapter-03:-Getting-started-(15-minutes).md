@@ -88,7 +88,7 @@ Go to File/save and save the file as “index.html”. You might be wondering wh
 Finally, create the css file that will define the look and feel of the site. Create a new file in sublime, and add the following code:
 
 ```css
-	/*
+/*
 
     This is the CSS stylesheet for the quakes application
     A good CSS resource: https://developer.mozilla.org/en-US/docs/Web/CSS
@@ -119,31 +119,33 @@ Save the file in your css folder.
 
 Notice that the html code above includes a relative path reference to a javascript file js/metro.js .  We have already created the “js” folder, so let’s create the “metro.js” file. Create a new file in Sublime and copy and paste the following javascript code.
 
-	/*
+```javascript
+/*
 
-		Global variables
+	Global variables
 
-	*/
-	var metro = {};
+*/
+var metro = {};
 
-	/*
+/*
 
-		Run this when the html document is loaded
-		Source: https://learn.jquery.com/using-jquery-core/document-ready/
+	Run this when the html document is loaded
+	Source: https://learn.jquery.com/using-jquery-core/document-ready/
 
-	*/
-	$( document ).ready(function() {
-		metro.init();
-	});
+*/
+$( document ).ready(function() {
+	metro.init();
+});
 
-	/*
+/*
 
-		The initialize function is the first thing this application does
+	The initialize function is the first thing this application does
 
-	*/
-	metro.init = function()
-	{
-		console.log("hello world")
-	}
+*/
+metro.init = function()
+{
+	console.log("hello world")
+}
+```
 
 Now go to File/save and save the file as metro.js inside the “js” folder.
