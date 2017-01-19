@@ -2,7 +2,7 @@ Now we are ready to use jQuery function calls to grab data from Metro. Let’s p
 
 http://api.metro.net/agencies/lametro/routes/ 
 
-jQuery has a function called .getJSON that lets us grab external data from an API feed that allows for JSON and JSONP requests. Let’s create a function that gets the bus routes.  Add the following function to your code, below the initialize function.
+jQuery has a function called [.getJSON](http://api.jquery.com/jquery.getjson/) that lets us grab external data from an API feed that allows for JSON and JSONP requests. Let’s create a function that gets the bus routes.  Add the following function to your code, below the initialize function.
 
 	//get bus routes
 	metro.getBusRoutes = function()
