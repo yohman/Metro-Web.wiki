@@ -31,7 +31,7 @@ metro.getLiveBus = function(busnum)
 			//loop through each item
 			$.each(data.items, function(i,item){
 				//create the marker for this bus
-				var thisbusstop = L.marker([item.latitude, item.longitude],{icon:livebusicon}).addTo(metro.map)
+				var thisbusstop = L.marker([item.latitude, item.longitude],{icon:metro.livebusicon}).addTo(metro.map)
 					.bindPopup(item.display_name);
 
 				//add this bus to the busstop array (so that we can delete it later)
