@@ -28,62 +28,66 @@ Let’s create a function that uses jQuery to map these locations. First, define
 	//bus stop location array
 	metro.busstops = [];
 
-Now let’s create the function that will make the jQuery call to the Metro API to get the bus stop locations. Make sure to put this function in the global space, and not within any other function.
+Now let’s create the function that will make the jQuery call to the Metro API to get the bus stop locations. Make sure to put this function in the global space, and not within any other function. We will console.log the data that is returned to see its contents.
 
-	//map bus stops
-	metro.mapBusStops = function(busnum)
+```javascript
+//map bus stops
+metro.mapBusStops = function(busnum)
+{
+	$.getJSON('http://api.metro.net/agencies/lametro/routes/' + busnum + '/sequence/', function(data)
 	{
-		$.getJSON('http://api.metro.net/agencies/lametro/routes/' + busnum + '/sequence/', function(data)
-		{
-			$.each(data.items, function(i,item){
-				console.log(item);
-			});
+		$.each(data.items, function(i,item){
+			console.log(item);
 		});
-	}
+	});
+}
+```
 
-	//map bus stops
-	metro.mapBusStops = function(busnum)
+Now, change the console.log items to specifically log the items that we will use:
+
+```javascript
+//map bus stops
+metro.mapBusStops = function(busnum)
+{
+	$.getJSON('http://api.metro.net/agencies/lametro/routes/' + busnum + '/sequence/', function(data)
 	{
-		$.getJSON('http://api.metro.net/agencies/lametro/routes/' + busnum + '/sequence/', function(data)
-		{
-			$.each(data.items, function(i,item){
-				console.log(i + ': ' + item.display_name);
-				console.log(item.latitude);
-				console.log(item.longitude);
-			});
+		$.each(data.items, function(i,item){
+			console.log(i + ': ' + item.display_name);
+			console.log(item.latitude);
+			console.log(item.longitude);
 		});
-	}
+	});
+}
 
 This function looks very similar to our previous function “getBusRoutes“. However, it has a required parameter for “busnum“, which is the numeric ID value for the requested bus route. The busnum variable is then inserted as part of the URL call made by the .getJSON function. This ensures that this function can accept any of the 176 bus routes, and return the correct locations for each. For now, let’s use the “trace” function to ensure that it is working. There are 3 trace calls to display the name, latitude and longitude values for each item returned by the API.
 
 In order to “test” this function, let’s add a call to it in the “initialize” function, using route 20 as our test case:
 
-	//Map bus route 20
-	metro.mapBusStops(20);
+```javascript
+//Map bus route 20
+metro.mapBusStops(20);
+```
 
-Open the Chrome developer tools console window, and check to see that the your trace variables are being displayed correctly. If so, it should look like this:
-
-trace bus stop locations
+Open the Chrome developer tools console window, and check to see that the your trace variables are being displayed correctly. 
 
 That’s great! We now see latitude and longitude numbers, and that is golden for the “mapper” in us. Let’s put those numbers to work and modify the content in the .each loop by adding the code to actually place a marker at each bus stop. 
 
 Note: Most of the information on how to add placemarkers in leaflet are provided in their Quick Start Guide.
 
-	//map bus stops
-	metro.mapBusStops = function(busnum)
+```javascript
+//map bus stops
+metro.mapBusStops = function(busnum)
+{
+	$.getJSON('http://api.metro.net/agencies/lametro/routes/' + busnum + '/sequence/', function(data)
 	{
-		$.getJSON('http://api.metro.net/agencies/lametro/routes/' + busnum + '/sequence/', function(data)
-		{
-			$.each(data.items, function(i,item){
-				//create the lat/lon for this stop
-				var thisbusstop = L.marker([item.latitude, item.longitude]).addTo(metro.map)
-					.bindPopup(item.display_name);
-
+		$.each(data.items, function(i,item){
+			//create the lat/lon for this stop
+			var thisbusstop = L.marker([item.latitude, item.longitude]).addTo(metro.map)
+				.bindPopup(item.display_name);
 				metro.busstops.push(thisbusstop); //adds this new stop to the busstop array
-			});
 		});
-	}
+	});
+}
+```
 
 You should now see a placemarker on every bus stop for route 20.
-
-route 20 mapped
