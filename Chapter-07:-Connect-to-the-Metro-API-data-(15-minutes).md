@@ -47,7 +47,7 @@ In this example, you will notice that there are 164 “items” (it was 176 in A
 
 ### Displaying the data
 
-Now that we have successfully “traced” the data, let’s display it in our side panel. jQuery has another useful function called .each that lets you loop through an array and perform an action on individual items.
+Now that we have successfully “traced” the data, let’s display it in our side panel. jQuery has another useful function called [.each](https://api.jquery.com/each/) that lets you loop through an array and perform an action on individual items.
 
 	metro.getBusRoutes = function()
 	{
