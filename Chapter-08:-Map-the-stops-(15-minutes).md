@@ -25,8 +25,10 @@ For each call, you get the following attributes:
 
 Let’s create a function that uses jQuery to map these locations. First, define a global array variable that will “hold” every bus stop in a particular route. Let’s call it “busstop”. Arrays are defined with square brackets ([]).
 
-	//bus stop location array
-	metro.busstops = [];
+```javascript
+//bus stop location array
+metro.busstops = [];
+```
 
 Now let’s create the function that will make the jQuery call to the Metro API to get the bus stop locations. Make sure to put this function in the global space, and not within any other function. We will console.log the data that is returned to see its contents.
 
@@ -58,6 +60,7 @@ metro.mapBusStops = function(busnum)
 		});
 	});
 }
+```
 
 This function looks very similar to our previous function “getBusRoutes“. However, it has a required parameter for “busnum“, which is the numeric ID value for the requested bus route. The busnum variable is then inserted as part of the URL call made by the .getJSON function. This ensures that this function can accept any of the 176 bus routes, and return the correct locations for each. For now, let’s use the “trace” function to ensure that it is working. There are 3 trace calls to display the name, latitude and longitude values for each item returned by the API.
 
