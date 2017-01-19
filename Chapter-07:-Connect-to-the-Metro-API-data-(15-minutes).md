@@ -69,7 +69,7 @@ The jQuery call for .each says to loop through every “data.items” object (wh
 
 By adding a trace for each “item.display_name”, we should get a list of all the stops in our console window.
 
-list of stops in console
+### Display route list
 
 Now all we have to do is display the data in our sidebar instead of the console window. Our HTML file already has a placeholder for our bus stops, it is a DIV with a unique “id” value of “stoplist”. We can use jQuery’s append function to add text to this DIV. All jQuery functions begin with the dollar ($) sign. jQuery functions can be applied to elements on a web page by “calling” them by their ID values. For example, you can call the “stoplist” DIV using this jQuery syntax:
 
