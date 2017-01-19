@@ -83,7 +83,7 @@ Now all we have to do is display the data in our sidebar instead of the console 
 
 	$(‘#stoplist’).{some jQuery function};
 
-The pound sign (#) in front of the word “stoplist” symbolizes that you are “calling” for an element’s ID value. Using this syntax, let’s append some text to the “stoplist” div. Notice that we are also tacking on a “< br >” (line break) at the end of each item.
+The pound sign (#) in front of the word “stoplist” symbolizes that you are “calling” for an element’s ID value. Using this syntax, let’s append each route to the “stoplist” div. Notice that we are giving the div a class of [well](http://getbootstrap.com/components/#wells), from our bootstrap library.
 
 ```javascript
 //get bus routes
@@ -96,7 +96,7 @@ metro.getBusRoutes = function()
 			//loop through each item
 			$.each(data.items, function(i,item){
 				//add bus stops to the side panel
-				$('#stoplist').append(item.display_name + '<br>');
+				$('#stoplist').append('<div class="well well-sm">' + item.display_name + '</div>');
 			});
 		}
 	);
