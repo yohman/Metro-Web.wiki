@@ -2,9 +2,9 @@
 
 Now, we are going to bring jQuery into our project. jQuery is a javascript library that allows us to do more with less, or, as their official slogan goes, "write less, do more". What does that mean? It means that jQuery gives us access to code snippets that do a lot of the heavy lifting for us with just a few lines of code, including for example, grabbing data from external sites and parsing it with ease. Take some time to learn more about what jQuery is, how it is used, and why it is useful for javascript development.
 
-- jQuery website
-- jQuery Learning Center
-- A nice explanation about what jQuery is
+- [jQuery](http://jquery.com/)
+- [jQuery Learning Center](http://learn.jquery.com/)
+- [A nice explanation about what jQuery is](http://www.1stwebdesigner.com/css/taking-a-closer-look-at-jquery/)
 
 Let's add this useful library into our project. Believe it or not, this is accomplished by adding a single line of code to our project. Add the following reference to jQuery to your index.html  file, between the < body >  tags, above your javascript and css calls:
 
