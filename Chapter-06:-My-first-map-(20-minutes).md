@@ -2,7 +2,7 @@ You now have your application ready for some real development action. Your folde
 
 ### Create a leaflet map
 
-Our HTML code reveals it calls yet another javascript library: Leaflet.  Leaflet is an open source javascript library that allows anybody to include interactive maps on their website. First, let’s look at your HTML code. Find the reference for a div with an id for map: <div id='map'></div>. However, no map shows up, in fact, the entire content in the left panel is empty. The map will be created and added to this div using javascript. 
+Our HTML code reveals it calls yet another javascript library: Leaflet.  Leaflet is an open source javascript library that allows anybody to include interactive maps on their website. First, let’s look at your HTML code. Find the reference for a div with an id for map: < div id='map' >< /div >. However, no map shows up, in fact, the entire content in the left panel is empty. The map will be created and added to this div using javascript. 
 
 First, let's head over to the leaflet website (http://leaflet.com) and find out how to generate a map.
 
