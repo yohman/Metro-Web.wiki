@@ -17,68 +17,69 @@ We will now move on to create the three files that will form the basis of our ap
 
 Open sublime text, and copy and paste the following html:
 
-	<html>
-	<head>
+```html
+<html>
+<head>
 
-	<!-- 	
+<!--    
 
-		Stylesheets 
+	Stylesheets 
 
-	-->
-		<!-- leaflet -->
-		<!-- Source: http://leafletjs.com -->
-		<link rel="stylesheet" href="https://npmcdn.com/leaflet@1.0.0-rc.3/dist/leaflet.css" />
+-->
+	<!-- leaflet -->
+	<!-- Source: http://leafletjs.com -->
+	<link rel="stylesheet" href="https://npmcdn.com/leaflet@1.0.0-rc.3/dist/leaflet.css" />
 
-		<!-- bootstrap 3.3.7 -->
-		<!-- Source: http://getbootstrap.com -->
-		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+	<!-- bootstrap 3.3.7 -->
+	<!-- Source: http://getbootstrap.com -->
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
 
-		<!-- custom styles -->
-		<link href="css/style.css" rel="stylesheet" />
+	<!-- custom styles -->
+	<link href="css/style.css" rel="stylesheet" />
 
-	</head>
-	<body>
+</head>
+<body>
 
-	<!-- 	
+<!--    
 
-		Main Layout 
+	Main Layout 
 
-	-->
-		<!-- main container -->
-		<div class="container-fluid">
-			<!-- Columns are always 50% wide, on mobile and desktop -->
-			<!-- Source: http://getbootstrap.com/css/#grid-example-mixed -->
-			<div class="row">
-				<!-- map column -->
-				<div class="col-xs-6" id="map"></div>
-				<!-- data column -->
-				<div class="col-xs-6" id="data">
-					<h1 id="title">Data</h1>
-					<div id="stoplist"></div>
-				</div>
+-->
+	<!-- main container -->
+	<div class="container-fluid">
+		<!-- Columns are always 50% wide, on mobile and desktop -->
+		<!-- Source: http://getbootstrap.com/css/#grid-example-mixed -->
+		<div class="row">
+			<!-- map column -->
+			<div class="col-xs-6" id="map"></div>
+			<!-- data column -->
+			<div class="col-xs-6" id="data">
+				<h1 id="title">Data</h1>
+				<div id="stoplist"></div>
 			</div>
 		</div>
+	</div>
 
-	<!-- 
+<!-- 
 
-		Javascript libraries
+	Javascript libraries
 
-	 -->
-		<!-- jQuery 1.12.4 -->
-		<script src="https://code.jquery.com/jquery-git.min.js"></script>
+ -->
+	<!-- jQuery 1.12.4 -->
+	<script src="https://code.jquery.com/jquery-git.min.js"></script>
 
-		<!-- bootstrap 3.3.6 -->
-		<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+	<!-- bootstrap 3.3.6 -->
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 
-		<!-- leaflet -->
-		<script src="https://npmcdn.com/leaflet@1.0.0-rc.3/dist/leaflet.js"></script>
+	<!-- leaflet -->
+	<script src="https://npmcdn.com/leaflet@1.0.0-rc.3/dist/leaflet.js"></script>
 
-		<!-- custom javascript -->
-		<script src="js/metro.js"></script>
+	<!-- custom javascript -->
+	<script src="js/metro.js"></script>
 
-	</body>
-	</html>
-
+</body>
+</html>
+```
 
 Go to File/save and save the file as “index.html”. You might be wondering why you are naming the file "index.html".  It just so happens that index.html is a special file name that the server will automatically look for in case a file name missing in the URL.  For example, if your project url is http://www.myproject.com/metro, the server will look for a file called "index.html", and if it exists, it will serve that file.  If not, it will either throw an error (because index.html does not exist), or it may show the files inside the "twitter" folder on the server if file browsing is turned on.
 
@@ -86,29 +87,31 @@ Go to File/save and save the file as “index.html”. You might be wondering wh
 
 Finally, create the css file that will define the look and feel of the site. Create a new file in sublime, and add the following code:
 
+```css
 	/*
 
-		This is the CSS stylesheet for the quakes application
-		A good CSS resource: https://developer.mozilla.org/en-US/docs/Web/CSS
+    This is the CSS stylesheet for the quakes application
+    A good CSS resource: https://developer.mozilla.org/en-US/docs/Web/CSS
 
-	*/
-	html, body {
-		height:100%;
-	}
+*/
+html, body {
+    height:100%;
+}
 
-	body {
-		margin:0; 
-		padding:0; 
-	}
+body {
+    margin:0; 
+    padding:0; 
+}
 
-	#map {
-		height:100%;
-	}
+#map {
+    height:100%;
+}
 
-	#data {
-		overflow: scroll;
-		height: 100%;
-	}
+#data {
+    overflow: scroll;
+    height: 100%;
+}
+```
 
 Save the file in your css folder.
 
